@@ -1,0 +1,148 @@
+        :root {
+            --bg: #ffffff;
+            --std-color: #0d47a1;
+            --tiers-color: #6a1b9a;
+            --accent: #ffd600;
+            --danger: #d32f2f;
+            --success: #2e7d32;
+            --dark: #1a1a1a;
+            --exam1-bg: #f0f4ff;
+            --exam2-bg: #f5f0ff;
+            --std-light: #cfdcf5;
+            --tiers-light: #e3cff0;
+        }
+
+        body { font-family: 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif; margin: 0; background: #f0f2f5; overflow-x: hidden; }
+        
+        /* --- LOGO --- */
+        .logo-iil {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            height: 55px;
+            z-index: 1001;
+            object-fit: contain;
+        }
+
+        /* --- MENU PRINCIPAL --- */
+        #main-menu { height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; position: relative; }
+        .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 800px; }
+        .menu-card { 
+            background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center; cursor: pointer; transition: 0.3s; border: 3px solid transparent;
+        }
+        .menu-card:hover { transform: translateY(-5px); border-color: var(--std-color); }
+        .menu-card i { font-size: 3rem; color: var(--std-color); margin-bottom: 15px; }
+        .menu-card h2 { margin: 0; text-transform: uppercase; font-size: 1.1rem; }
+        .menu-card p { font-size: 0.85rem; color: #666; }
+        .menu-card.wide { grid-column: span 2; }
+        .menu-card.wide i { color: var(--tiers-color); }
+
+        /* --- CONFIGURATION --- */
+        #setup-view { display: none; padding: 100px 30px 30px 30px; max-width: 1000px; margin: auto; background: white; min-height: 100vh; box-shadow: 0 0 50px rgba(0,0,0,0.1); }
+        .setup-header { display: flex; gap: 20px; margin-bottom: 30px; align-items: flex-end; flex-wrap: wrap; }
+        .input-group { flex: 1; min-width: 200px; display: flex; flex-direction: column; gap: 5px; }
+        label { font-weight: bold; font-size: 0.85rem; color: #555; }
+        input, select { padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem; }
+        
+        .config-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .task-list { background: #f9f9f9; padding: 20px; border-radius: 12px; border: 1px solid #ddd; }
+        .task-row { display: grid; grid-template-columns: 3fr 1fr 45px; gap: 10px; margin-bottom: 10px; }
+        .timer-status { padding: 10px; border-radius: 8px; text-align: center; font-weight: bold; margin-bottom: 15px; }
+        .error { background: #ffebee; color: var(--danger); }
+        .ok { background: #e8f5e9; color: var(--success); }
+
+        .btn { padding: 12px 25px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        .btn-launch { background: var(--success); color: white; width: 100%; margin-top: 30px; font-size: 1.5rem; }
+        .btn-add { background: var(--dark); color: white; width: 100%; margin-top: 10px; }
+        .btn-del { background: var(--danger); color: white; }
+
+        /* --- CONFIG DS & COMPOSITIONS --- */
+        #ds-config { display: none; }
+        .ds-head-row, .ds-row { display: grid; grid-template-columns: 3fr 0.8fr 0.8fr 2fr 45px; gap: 10px; align-items: center; }
+        .ds-head-row { font-size: 0.8rem; font-weight: bold; color: #555; text-transform: uppercase; margin-bottom: 6px; padding: 0 20px; }
+        .ds-row { margin-bottom: 10px; }
+        .ds-row input { width: 100%; box-sizing: border-box; }
+        .ds-preview { font-size: 0.85rem; color: #444; line-height: 1.3; }
+        .ds-preview b.s { color: var(--std-color); }
+        .ds-preview b.t { color: var(--tiers-color); }
+        .ds-hint { font-size: 0.85rem; color: #666; margin-bottom: 15px; }
+
+        /* --- PROJECTION --- */
+        #projection-view { display: none; flex-direction: column; height: 100vh; background: white; }
+        .proj-header { flex: 0 0 100px; border-bottom: 4px solid #000; display: flex; justify-content: flex-end; align-items: center; padding: 0 40px; }
+        #view-title-main { position: absolute; left: 50%; transform: translateX(-50%); font-size: 2.5rem; font-weight: 900; text-transform: uppercase; margin: 0; text-align: center; width: 60%; }
+        
+        .proj-timer-zone { flex: 0 0 25%; display: flex; flex-direction: column; justify-content: center; align-items: center; background: #fafafa; border-bottom: 2px solid #eee; }
+        #master-clock { font-size: 16vw; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
+        
+        .proj-main { flex: 1; display: flex; overflow: hidden; }
+        .proj-col { flex: 1; padding: 25px; display: flex; flex-direction: column; gap: 15px; position: relative; }
+        .col-std { background: #f8fbff; border-right: 4px solid #000; }
+        .col-tiers { background: #fdf8ff; }
+
+        .double-timer-container { display: flex; flex-direction: column; justify-content: center; height: 100%; gap: 30px; }
+        .timer-box { text-align: center; padding: 20px; border-radius: 15px; background: rgba(255,255,255,0.6); border: 2px solid #ddd; }
+        .timer-label { font-size: 1.5rem; font-weight: bold; text-transform: uppercase; margin-bottom: 5px; }
+        .timer-val { font-size: 8vw; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
+
+        .proj-task { border: 2px solid #ddd; padding: 15px; position: relative; overflow: hidden; border-radius: 12px; font-weight: 800; font-size: 1.3rem; display: flex; justify-content: space-between; background: white; }
+        .level-bar { position: absolute; left: 0; top: 0; height: 100%; width: 0%; background: var(--accent); z-index: 0; }
+        .task-content { z-index: 1; width: 100%; display: flex; justify-content: space-between; }
+
+        .proj-footer { flex: 0 0 100px; background: #000; color: white; display: flex; justify-content: space-around; align-items: center; }
+        .icon-box { display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 0.8rem; font-weight: bold; text-transform: uppercase; }
+        .icon-box i { font-size: 2rem; }
+        .no-comm { position: relative; }
+        .forbidden { position: absolute; color: var(--danger); font-size: 2.8rem !important; top: -10px; opacity: 0.9; }
+
+        #fs-btn { position: absolute; bottom: 10px; right: 10px; opacity: 0.1; background: none; border: none; color: white; cursor: pointer; }
+
+        /* --- PROJECTION DS & COMPOSITIONS --- */
+        .ds-mode .proj-header { flex-basis: 80px; }
+        .ds-mode .proj-footer { flex-basis: 80px; }
+        .ds-clock-zone { flex: 0 0 auto; padding: 6px 0 8px 0; background: #fafafa; border-bottom: 2px solid #eee; text-align: center; }
+        .ds-clock-label { font-size: 0.9rem; font-weight: bold; text-transform: uppercase; color: #777; letter-spacing: 3px; }
+        #ds-clock { font-size: min(8vw, 12vh); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
+        #ds-clock .sec { font-size: 0.4em; opacity: 0.45; margin-left: 0.15em; }
+
+        /* Tout est dimensionné avec --u (1/100e de la hauteur d'une carte), calculé en JS pour que tout tienne à l'écran */
+        #ds-list { --u: 2px; flex: 1; min-height: 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 12px 30px; overflow: hidden; background: #f4f6fa; }
+        .ds-card { flex: none; height: calc(var(--u) * 100); box-sizing: border-box; background: white; border: 3px solid #ddd; border-radius: calc(var(--u) * 6); padding: calc(var(--u) * 4) calc(var(--u) * 6); display: grid; grid-template-columns: 30% minmax(0, 1fr); column-gap: calc(var(--u) * 6); align-items: stretch; overflow: hidden; }
+        .ds-card.running { border-color: #000; box-shadow: 0 4px 18px rgba(0,0,0,0.15); }
+        .ds-card.ext { border-color: var(--tiers-color); box-shadow: 0 4px 18px rgba(106,27,154,0.25); }
+        .ds-card.done { border-color: var(--danger); }
+        .ds-t.over { background: var(--danger) !important; }
+        .ds-t.over span, .ds-t.over b { color: #fff !important; }
+        .ds-status.over { color: var(--danger); }
+        .ds-pill { position: absolute; top: 0; height: 100%; aspect-ratio: 1; box-sizing: border-box; border-radius: 50%; background: var(--danger); border: 3px solid #fff; z-index: 3; display: none; }
+        .ds-pill.on { display: block; }
+        .ds-pill.std { transform: translateX(-100%); }
+        .ds-pill.tiers { right: 0; }
+
+        .ds-left { display: flex; flex-direction: column; justify-content: center; gap: calc(var(--u) * 3); min-width: 0; }
+        .ds-right { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
+        .ds-times { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(var(--u) * 4); height: calc(var(--u) * 58); }
+        .ds-name { font-size: calc(var(--u) * 25); line-height: 1.05; font-weight: 900; text-transform: uppercase; overflow: hidden; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+        .ds-t { box-sizing: border-box; min-width: 0; border-radius: calc(var(--u) * 5); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: #f1f1f1; }
+        .ds-t span { font-size: calc(var(--u) * 10); font-weight: bold; text-transform: uppercase; color: #555; line-height: 1.1; }
+        .ds-t b { font-size: calc(var(--u) * 34); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
+        .ds-t.s { background: var(--std-light); } .ds-t.s b { color: var(--std-color); }
+        .ds-t.t { background: var(--tiers-light); } .ds-t.t b { color: var(--tiers-color); }
+
+        .ds-status { font-size: calc(var(--u) * 12); font-weight: 700; line-height: 1.15; color: #555; overflow: hidden; }
+        .ds-status.live { color: var(--std-color); }
+        .ds-status.liveext { color: var(--tiers-color); }
+
+        /* Échelle commune : le rail = durée de l'épreuve la plus longue ; chaque barre est proportionnelle à sa durée */
+        .ds-rail { position: relative; height: calc(var(--u) * 24); border-radius: calc(var(--u) * 12); background: #e9ebf0; overflow: hidden; }
+        .ds-track { position: absolute; left: 0; top: 0; height: 100%; border-radius: calc(var(--u) * 10); overflow: hidden; }
+        .ds-track .seg, .ds-track .fill { position: absolute; top: 0; height: 100%; }
+        .ds-track .bg-std { left: 0; background: var(--std-light); }
+        .ds-track .bg-ext { background: repeating-linear-gradient(135deg, var(--tiers-light), var(--tiers-light) 8px, #efe2f7 8px, #efe2f7 16px); }
+        .ds-track .fill-std { left: 0; background: var(--std-color); width: 0; }
+        .ds-track .fill-ext { background: var(--tiers-color); width: 0; }
+        .ds-track .mark { position: absolute; top: 0; height: 100%; width: 4px; background: #000; margin-left: -2px; z-index: 2; }
+
+        .ds-legend { flex: none; height: 24px; display: flex; justify-content: center; align-items: center; gap: 30px; font-size: 0.85rem; font-weight: bold; color: #555; }
+        .ds-legend i { display: inline-block; width: 16px; height: 16px; border-radius: 4px; vertical-align: -3px; margin-right: 6px; }
